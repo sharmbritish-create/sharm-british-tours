@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Sharm British Tours">
+  <title>Sharm British Tours</title>
+  <defs><clipPath id="sb-c"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+  <circle cx="100" cy="100" r="100" fill="#0b2a4a"/>
+  <circle cx="100" cy="100" r="91.5" fill="none" stroke="#f2a541" stroke-width="3"/>
+  <g clip-path="url(#sb-c)">
+    <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d4b78"/>
+      <stop offset=".45" stop-color="#c9775a"/>
+      <stop offset=".8" stop-color="#f4b469"/>
+      <stop offset="1" stop-color="#fbe0a8"/>
+    </linearGradient>
+    <radialGradient id="sb-glow" cx="56" cy="88" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff4d6" stop-opacity="0"/>
+    </radialGradient>
+    <rect width="200" height="132" fill="url(#sb-sky)"/>
+    <circle cx="56" cy="88" r="70" fill="url(#sb-glow)"/>
+    <circle cx="56" cy="88" r="15" fill="#fff6dd"/>
+    <g fill="none" stroke="#3b2a3a" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+      <path d="M120 40q4-3.5 8 0q4-3.5 8 0"/>
+      <path d="M138 30q3-2.8 6 0q3-2.8 6 0"/>
+    </g>
+    <polygon points="150,77 106,132 160,132" fill="#e2b57a"/>
+    <clipPath id="sb-p0l"><polygon points="150,77 106,132 160,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200 M0 101.6 H200 M0 98.2 H200 M0 94.8 H200 M0 91.4 H200 M0 88 H200 M0 84.6 H200 M0 81.2 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p0l)"/>
+    <polygon points="150,77 160,132 194,132" fill="#a66d3d"/>
+    <clipPath id="sb-p0r"><polygon points="150,77 160,132 194,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200 M0 101.6 H200 M0 98.2 H200 M0 94.8 H200 M0 91.4 H200 M0 88 H200 M0 84.6 H200 M0 81.2 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p0r)"/>
+    <path d="M150 77 L160 132" stroke="#fff3da" stroke-width=".9" opacity=".55"/>
+    <polygon points="96,56 35,132 111,132" fill="#efc684"/>
+    <clipPath id="sb-p1l"><polygon points="96,56 35,132 111,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200 M0 101.6 H200 M0 98.2 H200 M0 94.8 H200 M0 91.4 H200 M0 88 H200 M0 84.6 H200 M0 81.2 H200 M0 77.8 H200 M0 74.4 H200 M0 71 H200 M0 67.6 H200 M0 64.2 H200 M0 60.8 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p1l)"/>
+    <polygon points="96,56 111,132 157,132" fill="#b47540"/>
+    <clipPath id="sb-p1r"><polygon points="96,56 111,132 157,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200 M0 101.6 H200 M0 98.2 H200 M0 94.8 H200 M0 91.4 H200 M0 88 H200 M0 84.6 H200 M0 81.2 H200 M0 77.8 H200 M0 74.4 H200 M0 71 H200 M0 67.6 H200 M0 64.2 H200 M0 60.8 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p1r)"/>
+    <polygon points="96,56 85.63,68.92 98.55,68.92" fill="#f7e2bb"/>
+    <polygon points="96,56 98.55,68.92 106.37,68.92" fill="#d6a874"/>
+    <path d="M96 56 L111 132" stroke="#fff3da" stroke-width=".9" opacity=".55"/>
+    <polygon points="41,99 16,132 48,132" fill="#f2cc8f"/>
+    <clipPath id="sb-p2l"><polygon points="41,99 16,132 48,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p2l)"/>
+    <polygon points="41,99 48,132 66,132" fill="#bb7c45"/>
+    <clipPath id="sb-p2r"><polygon points="41,99 48,132 66,132"/></clipPath>
+    <path d="M0 128.8 H200 M0 125.4 H200 M0 122 H200 M0 118.6 H200 M0 115.2 H200 M0 111.8 H200 M0 108.4 H200 M0 105 H200" stroke="#6b4320" stroke-width=".7" opacity=".22" clip-path="url(#sb-p2r)"/>
+    <path d="M41 99 L48 132" stroke="#fff3da" stroke-width=".9" opacity=".55"/>
+    
+    <linearGradient id="sb-sand" x1="0" y1="132" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8bb76"/>
+      <stop offset="1" stop-color="#c98b48"/>
+    </linearGradient>
+    <rect y="131.5" width="200" height="69" fill="url(#sb-sand)"/>
+    <path d="M0 150C40 141 82 148 118 154S176 160 200 150V200H0Z" fill="#d79c58"/>
+    <path d="M0 172C50 160 110 170 200 162V200H0Z" fill="#bf803f"/>
+  </g>
+</svg>
