@@ -12,7 +12,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    /* Language: a ?lang= link, then the visitor's saved choice, then the browser language. */
+    (function (d, w) {
+      var h = d.documentElement, ok = /^(en|tr|pl|ru|it)$/, l = "", m;
+      h.classList.add("js");
+      try {
+        m = /[?&]lang=([a-z]{2})/i.exec(location.search);
+        if (m && ok.test(m[1].toLowerCase())) localStorage.setItem("sbt-lang", l = m[1].toLowerCase());
+        l = l || localStorage.getItem("sbt-lang") || "";
+      } catch (e) {}
+      if (!ok.test(l)) {
+        l = "en";
+        (navigator.languages || [navigator.language]).some(function (x) {
+          x = String(x || "").slice(0, 2).toLowerCase();
+          return ok.test(x) && (l = x);
+        });
+      }
+      w.SBT_LANG = l;
+      if (l === "en") return;
+      h.classList.add("i18n-wait");
+      var s = d.createElement("script");
+      s.src = "js/lang/" + l + ".js";
+      s.onload = s.onerror = function () { w.SBT_DICT_DONE = true; if (w.SBT_DICT_CB) w.SBT_DICT_CB(); };
+      d.head.appendChild(s);
+      setTimeout(function () { h.classList.remove("i18n-wait"); }, 3000);
+    })(document, window);
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js"></script>
   <script src="js/main.js" defer></script>

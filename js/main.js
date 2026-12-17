@@ -41,26 +41,101 @@
     });
   }
 
+  /* ---------- Languages ----------
+     The pages are written in English. Each other language is one file in
+     js/lang/ that maps the English text to the translated text. Text that a
+     language file does not list stays in English. */
+  var LANGS = [
+    { code: "en", name: "English" },
+    { code: "tr", name: "Türkçe" },
+    { code: "pl", name: "Polski" },
+    { code: "ru", name: "Русский" },
+    { code: "it", name: "Italiano" }
+  ];
+  var JS_TEXT = [
+    "Hello {name}, I would like the price and available dates for: {tour}",
+    "Open menu",
+    "Close menu",
+    "Choose language"
+  ];
+  var I18N = window.I18N = window.I18N || {};
+  var lang = "en";
+  var dict = null;
+  var units = [];
+  var FORMAT_TAGS = /^(EM|STRONG|B|I|A|BR|SMALL|U)$/;
+  var SKIP_TAGS = /^(SCRIPT|STYLE|SVG|VIDEO|NOSCRIPT|TEMPLATE)$/i;
+  var NO_CHILDREN = ".brand, [data-contact-list], #reviews-list, .lang-switch, [data-i18n-skip]";
+  var I18N_ATTRS = ["alt", "aria-label", "title", "placeholder"];
+  var HAS_LETTER = /[A-Za-z]/;
+
+  function clean(s) {
+    return String(s).replace(/<svg[\s\S]*?<\/svg>/gi, "").replace(/\s+/g, " ").trim();
+  }
+
+  function t(text) {
+    return (dict && dict[text]) || text;
+  }
+
+  // Finds every piece of text on the page once, while it is still English.
+  // A sentence with bold, italic or a link inside is kept whole, so a
+  // translation can put those words where its language needs them.
+  function collect(el) {
+    if (SKIP_TAGS.test(el.tagName)) return;
+    I18N_ATTRS.forEach(function (name) {
+      var v = el.getAttribute(name);
+      if (v && HAS_LETTER.test(v)) units.push({ node: el, attr: name, key: clean(v), orig: v });
+    });
+    if (el.matches(NO_CHILDREN)) return;
+    var text = false, format = false, c;
+    for (c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 && HAS_LETTER.test(c.nodeValue)) text = true;
+      if (c.nodeType === 1 && FORMAT_TAGS.test(c.tagName)) format = true;
+    }
+    if (text && format) {
+      units.push({ node: el, html: true, key: clean(el.innerHTML), orig: el.innerHTML });
+      return;
+    }
+    for (c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 1) {
+        collect(c);
+      } else if (c.nodeType === 3 && HAS_LETTER.test(c.nodeValue)) {
+        var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(c.nodeValue);
+        units.push({ node: c, key: clean(m[2]), orig: c.nodeValue, pre: m[1], post: m[3] });
+      }
+    }
+  }
+  collect(document.body);
+
+  var titleOrig = document.title;
+  var descEl = document.querySelector('meta[name="description"]');
+  var descOrig = descEl ? descEl.getAttribute("content") : "";
+
   /* ---------- WhatsApp links ---------- */
   function waLink(message) {
     var number = String(S.whatsapp || "").replace(/\D/g, "");
     return "https://wa.me/" + number + (message ? "?text=" + encodeURIComponent(message) : "");
   }
 
-  each("[data-wa]", function (a) {
-    a.href = waLink(a.getAttribute("data-wa"));
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-
-  // Tour buttons: the message names the tour on the card.
-  each("[data-wa-tour]", function (a) {
-    var card = a.closest(".tour");
-    var title = card ? card.querySelector("h3").textContent.trim() : "";
-    a.href = waLink("Hello " + (S.name || "") + ", I would like the price and available dates for: " + title);
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
+  // Sets every WhatsApp link, in the language that is showing.
+  function bindWa() {
+    each("[data-wa]", function (a) {
+      if (a._waText == null) a._waText = a.getAttribute("data-wa");
+      a.href = waLink(t(a._waText));
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    // Tour buttons: the message names the tour on the card. In another
+    // language the English name follows in brackets, so you know the tour.
+    each("[data-wa-tour]", function (a) {
+      var h = a.closest(".tour") && a.closest(".tour").querySelector("h3");
+      var title = h ? h.textContent.trim() : "";
+      if (a._tourEn == null) a._tourEn = title;
+      if (title !== a._tourEn) title += " (" + a._tourEn + ")";
+      a.href = waLink(t(JS_TEXT[0]).replace("{name}", S.name || "").replace("{tour}", title));
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
 
   /* ---------- Contact details ---------- */
   function contactItem(iconName, text, href) {
@@ -79,7 +154,9 @@
   each("[data-contact-list]", function (ul) {
     var phones = S.phones || [];
     if (S.whatsapp) {
-      ul.appendChild(contactItem("wa", "WhatsApp " + (phones[0] || "+" + S.whatsapp), waLink("Hello " + (S.name || ""))));
+      var waItem = contactItem("wa", "WhatsApp " + (phones[0] || "+" + S.whatsapp), "#");
+      waItem.querySelector("a").setAttribute("data-wa", "Hello " + (S.name || ""));
+      ul.appendChild(waItem);
     }
     phones.forEach(function (p) {
       ul.appendChild(contactItem("phone", p, "tel:" + p.replace(/[^\d+]/g, "")));
@@ -94,7 +171,12 @@
   /* ---------- Social icons ---------- */
   each("[data-social]", function (a) {
     var key = a.getAttribute("data-social");
-    var url = key === "whatsapp" ? (S.whatsapp ? waLink("Hello " + (S.name || "")) : "") : S[key];
+    if (key === "whatsapp") {
+      if (S.whatsapp) a.setAttribute("data-wa", "Hello " + (S.name || ""));
+      else a.parentNode.removeChild(a);
+      return;
+    }
+    var url = S[key];
     if (!url) {
       a.parentNode.removeChild(a);
       return;
@@ -137,7 +219,139 @@
     document.getElementById("reviews").hidden = false;
   }
 
+  bindWa();
   drawIcons(document);
+
+  /* ---------- Language switcher ---------- */
+  function langName(code) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].name;
+    return code;
+  }
+
+  function applyLang(code) {
+    dict = code !== "en" ? I18N[code] || null : null;
+    lang = dict ? code : "en";
+    document.documentElement.lang = lang;
+    units.forEach(function (u) {
+      var v = dict && dict[u.key];
+      if (u.attr) {
+        u.node.setAttribute(u.attr, v || u.orig);
+      } else if (u.html) {
+        u.node.innerHTML = v || u.orig;
+        drawIcons(u.node);
+      } else {
+        u.node.nodeValue = v ? u.pre + v + u.post : u.orig;
+      }
+    });
+    document.title = t(titleOrig);
+    if (descEl) descEl.setAttribute("content", t(descOrig));
+    bindWa();
+    updateSwitcher();
+  }
+
+  var switcher = null;
+
+  function updateSwitcher() {
+    if (!switcher) return;
+    switcher.querySelector(".lang-code").textContent = lang.toUpperCase();
+    switcher.querySelector(".lang-btn").setAttribute("aria-label", t("Choose language") + ": " + langName(lang));
+    Array.prototype.forEach.call(switcher.querySelectorAll("[data-lang]"), function (b) {
+      b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  function chooseLang(code) {
+    try { localStorage.setItem("sbt-lang", code); } catch (e) { /* private mode: still switch */ }
+    // A ?lang= link would bring the old language back on reload: drop it.
+    if (/[?&]lang=/.test(location.search) && window.history && history.replaceState) {
+      var q = location.search.replace(/([?&])lang=[^&]*&?/, "$1").replace(/[?&]$/, "");
+      history.replaceState(null, "", location.pathname + q + location.hash);
+    }
+    setMenu(false);
+    if (code === "en" || I18N[code]) {
+      applyLang(code);
+      return;
+    }
+    var s = document.createElement("script");
+    s.src = "js/lang/" + code + ".js";
+    s.onload = s.onerror = function () { applyLang(code); };
+    document.head.appendChild(s);
+  }
+
+  (function buildSwitcher() {
+    var inner = document.querySelector(".header-inner");
+    if (!inner) return;
+    switcher = document.createElement("div");
+    switcher.className = "lang-switch";
+    switcher.innerHTML =
+      '<button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false">' +
+      '<span class="ic" data-icon="globe"></span><span class="lang-code">EN</span>' +
+      '<span class="lang-caret" aria-hidden="true"></span></button><ul class="lang-menu" hidden></ul>';
+    var btn = switcher.querySelector(".lang-btn");
+    var list = switcher.querySelector(".lang-menu");
+    LANGS.forEach(function (l) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-lang", l.code);
+      b.setAttribute("lang", l.code);
+      b.innerHTML = "<span>" + l.name + "</span><small>" + l.code.toUpperCase() + "</small>";
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    inner.insertBefore(switcher, inner.querySelector(".header-cta") || inner.querySelector(".menu-btn"));
+    drawIcons(switcher);
+
+    function open(on) {
+      list.hidden = !on;
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      switcher.classList.toggle("open", on);
+    }
+    btn.addEventListener("click", function () { open(list.hidden); });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lang]");
+      if (!b) return;
+      open(false);
+      chooseLang(b.getAttribute("data-lang"));
+      btn.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (!switcher.contains(e.target)) open(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !list.hidden) {
+        open(false);
+        btn.focus();
+      }
+    });
+  })();
+
+  // The language was picked in the page head (saved choice, ?lang= link or
+  // the browser's language), which also started loading its file.
+  var startLang = window.SBT_LANG || "en";
+  function startI18n() {
+    applyLang(I18N[startLang] ? startLang : "en");
+    document.documentElement.classList.remove("i18n-wait");
+  }
+  if (startLang === "en") updateSwitcher();
+  else if (I18N[startLang] || window.SBT_DICT_DONE) startI18n();
+  else window.SBT_DICT_CB = startI18n;
+
+  // For checking translations: SBT_I18N.keys() lists every English text on this page.
+  window.SBT_I18N = {
+    setLang: chooseLang,
+    keys: function () {
+      var seen = {}, out = [];
+      function add(k) { if (k && !seen[k]) { seen[k] = 1; out.push(k); } }
+      units.forEach(function (u) { add(u.key); });
+      add(titleOrig);
+      add(descOrig);
+      each("[data-wa]", function (a) { add(a._waText); });
+      if (document.querySelector("[data-wa-tour]")) add(JS_TEXT[0]);
+      JS_TEXT.slice(1).forEach(add);
+      return out;
+    }
+  };
 
   /* ---------- Banner video: stop it for visitors who turned off motion ---------- */
   var heroVideo = document.querySelector(".hero-video");
@@ -157,7 +371,7 @@
     document.body.classList.toggle("nav-open", open);
     if (menuBtn) {
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.setAttribute("aria-label", t(open ? "Close menu" : "Open menu"));
     }
   }
   if (menuBtn) {

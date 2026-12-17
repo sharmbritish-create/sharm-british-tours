@@ -11,6 +11,7 @@ A simple website made only of files (HTML, CSS and JavaScript). It needs no data
 | `about.html` | About us |
 | `terms.html` | Terms & Conditions (template text: change it to match your business) |
 | `js/config.js` | **Your details**: WhatsApp, phone numbers, email, address, social links, reviews |
+| `js/lang/` | Translations: Turkish, Polish, Russian, Italian (see section 5b) |
 | `css/style.css` | Colours and design |
 | `images/` | Logo and photos |
 | `videos/` | The video in the top banner of the home page |
@@ -50,11 +51,22 @@ To change the banner video, replace `videos/hero.mp4` (big screens) and `videos/
 
 ## 4. Prices
 
-In `sharm.html` each tour shows `Price On request`. To show a price, change `<strong>On request</strong>` to `<strong>From &pound;35</strong>` (or any price).
+In `sharm.html` each tour shows `Price On request`. To show a price, change `<strong>On request</strong>` to `<strong>From &pound;35</strong>` (or any price). Leave `<span>Price</span>` as it is: that word is translated into the other languages.
 
 ## 5. Reviews
 
 The reviews section stays hidden until you add **real** reviews from your guests in `js/config.js`.
+
+## 5b. Languages
+
+The site is in English, Turkish, Polish, Russian and Italian. Visitors pick a language with the globe button in the menu bar. A visitor whose browser is set to Turkish, Polish, Russian or Italian sees that language straight away; everyone else sees English. The site remembers the choice.
+
+- **Links in one language**, for ads or social posts: add `?lang=` and the language code to the address: `tr`, `pl`, `ru`, `it` or `en`. For example `https://www.sharmbritish.uk/?lang=ru` or `https://www.sharmbritish.uk/sharm.html?lang=it`.
+- **The translations** are in `js/lang/` (`tr.js`, `pl.js`, `ru.js`, `it.js`). Each line is `"English text": "translation"`. The English text on the left must be exactly the same as in the page.
+- **If you change English text in a page**, that text shows in English in the other languages until you also change it in the four language files. Nothing breaks. For example, a price you type instead of "On request" stays as you wrote it in every language.
+- **WhatsApp messages** a visitor sends from the site are in the visitor's language. Tour messages also give the tour's English name in brackets, so you know which tour they mean.
+- The translations say your team speaks **English**. If you have staff who speak Turkish, Polish, Russian or Italian, you can say so in that language's file.
+- The translations were written carefully, but have a native speaker check them, above all the Terms & Conditions.
 
 ## 6. Look at the site on your PC
 

@@ -9,7 +9,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    /* Language: a ?lang= link, then the visitor's saved choice, then the browser language. */
+    (function (d, w) {
+      var h = d.documentElement, ok = /^(en|tr|pl|ru|it)$/, l = "", m;
+      h.classList.add("js");
+      try {
+        m = /[?&]lang=([a-z]{2})/i.exec(location.search);
+        if (m && ok.test(m[1].toLowerCase())) localStorage.setItem("sbt-lang", l = m[1].toLowerCase());
+        l = l || localStorage.getItem("sbt-lang") || "";
+      } catch (e) {}
+      if (!ok.test(l)) {
+        l = "en";
+        (navigator.languages || [navigator.language]).some(function (x) {
+          x = String(x || "").slice(0, 2).toLowerCase();
+          return ok.test(x) && (l = x);
+        });
+      }
+      w.SBT_LANG = l;
+      if (l === "en") return;
+      h.classList.add("i18n-wait");
+      var s = d.createElement("script");
+      s.src = "js/lang/" + l + ".js";
+      s.onload = s.onerror = function () { w.SBT_DICT_DONE = true; if (w.SBT_DICT_CB) w.SBT_DICT_CB(); };
+      d.head.appendChild(s);
+      setTimeout(function () { h.classList.remove("i18n-wait"); }, 3000);
+    })(document, window);
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js"></script>
   <script src="js/main.js" defer></script>
@@ -63,7 +89,7 @@
           HOW TO EDIT A TOUR
           - Title: the <h3>. The WhatsApp message uses this title automatically.
           - Photo: put your photo in the images folder and change the img src, for example src="images/my-photo.jpg".
-          - Price: change "On request" to your price, for example "From &pound;35".
+          - Price: change "On request" to your price, for example "From &pound;35". Keep the <span>Price</span> part as it is.
           - Filters: data-cat can hold several words: sea, desert, history, family.
           - To add a tour, copy one whole <article class="tour"> ... </article> block.
         -->
@@ -80,7 +106,7 @@
               <p>A full day on the boat in Ras Mohammed National Park, with snorkelling stops on some of the most beautiful coral reefs in the Red Sea. Lunch on board.</p>
               <ul class="chips"><li>Snorkel gear</li><li>Lunch</li><li>Soft drinks</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -96,7 +122,7 @@
               <p>Sail through the Straits of Tiran past the famous reefs of Jackson, Woodhouse, Thomas and Gordon. Swim, snorkel and relax on deck in the sun.</p>
               <ul class="chips"><li>Snorkel gear</li><li>Lunch</li><li>Sun deck</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -113,7 +139,7 @@
               <p>Ride your own quad bike into the Sinai desert, visit a Bedouin camp, drink traditional tea and watch the sun go down over the mountains.</p>
               <ul class="chips"><li>Quad bike</li><li>Bedouin camp</li><li>Evening option</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -129,7 +155,7 @@
               <p>Climb Mount Sinai (Mount Moses) by night, watch the sunrise from the top, then visit St Catherine's Monastery at the foot of the mountain.</p>
               <ul class="chips"><li>Night climb</li><li>Local guide</li><li>Monastery</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -146,7 +172,7 @@
               <p>See the Pyramids of Giza and the Great Sphinx, then visit the museum with an Egyptologist guide. By bus or by plane from Sharm.</p>
               <ul class="chips"><li>Egyptologist guide</li><li>Lunch</li><li>Bus or flight</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -162,7 +188,7 @@
               <p>Your first dive in the Red Sea, one to one with a qualified instructor. A short lesson, then a gentle dive over the coral. No certificate needed.</p>
               <ul class="chips"><li>Instructor</li><li>All equipment</li><li>Beginners</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -179,7 +205,7 @@
               <p>See the coral and the fish without getting wet. A relaxed trip for children, grandparents and anyone who does not swim.</p>
               <ul class="chips"><li>No swimming needed</li><li>All ages</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
@@ -195,7 +221,7 @@
               <p>Snorkel at the famous Blue Hole and the Canyon, travel along the coast by jeep or camel and enjoy free time in the relaxed town of Dahab.</p>
               <ul class="chips"><li>Snorkelling</li><li>Lunch</li><li>Free time</li></ul>
               <div class="tour-foot">
-                <div class="price">Price<strong>On request</strong></div>
+                <div class="price"><span>Price</span><strong>On request</strong></div>
                 <a class="btn btn-wa" data-wa-tour href="#"><span class="ic" data-icon="wa"></span> Ask &amp; book</a>
               </div>
             </div>
